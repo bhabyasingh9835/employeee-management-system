@@ -182,6 +182,7 @@ public class AddEmployee extends JFrame implements ActionListener {
             String fname = tfname.getText();
             String dob = ((JTextField) tdob.getDateEditor().getUiComponent()).getText();
             String salary = tsalary.getText();
+
             String address = taddress.getText();
             String aadhar = taadhar.getText();
             String phone = tphone.getText();
@@ -193,7 +194,22 @@ public class AddEmployee extends JFrame implements ActionListener {
             try {
 
                 conn c = new conn();
-                String query = "insert into employee values('" + name + "', '" + fname + "', '" + dob + "', '" + salary + "','" + address + "', '" + phone + "', '" + email + "', '" + education + "', '" + designation + "','" + aadhar + "', '" + empID + "')";
+
+                String query = "insert into employee values('"
+                        + name + "', '"
+                        + fname + "', '"
+                        + dob + "', '"
+                        + salary + "','"
+                        + address + "', '"
+                        + phone + "', '"
+                        + email + "', '"
+                        + education + "', '"
+                        + designation + "','"
+                        + aadhar + "', '"
+                        + empID + "')";
+
+
+
                 c.statement.executeUpdate(query);
                 JOptionPane.showMessageDialog(null, "Details added successfully");
                 setVisible(false);

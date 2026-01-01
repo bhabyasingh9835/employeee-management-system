@@ -193,6 +193,7 @@ public class UpdateEmployee extends JFrame implements ActionListener {
   if(e.getSource() == add){
       String fname = tfname.getText();
       String salary = tsalary.getText();
+
       String address = taddress.getText();
       String phone = tphone.getText();
       String email = temail.getText();
@@ -201,7 +202,9 @@ public class UpdateEmployee extends JFrame implements ActionListener {
 
       try{
           conn c = new conn();
-          String query = "update employee set fname = '"+fname+"', salary = '"+salary+"', address = '"+address+"', phone = '"+phone+"', email = '"+email+"', education = '"+education+"', designation = '"+designation+"' where empId = '"+number+"'";
+          String query = "update employee set salary='" + salary + "', address='" + address + "' where emp_id='" + number + "'";
+
+
           c.statement.executeUpdate(query);
           JOptionPane.showMessageDialog(null, "Details updated successfully");
           setVisible(false);
